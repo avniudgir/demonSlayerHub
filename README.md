@@ -1,4 +1,4 @@
-v# ⚔️ Nichirin Archives
+# ⚔️ Demon Slayer Hub
 
 ### The Ultimate Demon Slayer Character Encyclopedia
 
