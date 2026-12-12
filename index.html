@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fan-made Demon Slayer character encyclopedia featuring warriors, demons and breathing styles.">
+  <title>Demon Slayer | Character Encyclopedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">滅</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <header class="header" id="header">
+    <a class="logo" href="#home" aria-label="Demon Slayer home">
+      <span class="logo-mark">鬼</span>
+      <span><strong>DEMON SLAYER</strong><small>CHARACTER ENCYCLOPEDIA</small></span>
+    </a>
+    <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#characters" class="nav-link">Characters</a>
+      <a href="#hashira" class="nav-link">Hashira</a>
+      <a href="#demons" class="nav-link">Demons</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+      <span class="theme-icon">☾</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">The world of demon slayers</p>
+        <h1>Demon Slayer:<br><span>Character Encyclopedia</span></h1>
+        <p class="hero-copy">Explore the warriors, demons and legendary breathing styles of the Demon Slayer universe.</p>
+        <div class="hero-actions">
+          <a href="#characters" class="button button-primary">Explore Characters <span>→</span></a>
+          <a href="#styles" class="button button-ghost">Discover Styles</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="characterCount">20</strong><span>Characters</span></div>
+          <div><strong>12</strong><span>Breathing Styles</span></div>
+          <div><strong>∞</strong><span>Stories to Discover</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="sun-disc"></div>
+        <div class="hero-avatar">
+          <span class="kanji">滅</span>
+          <div class="blade"></div>
+        </div>
+        <p>守るために戦う</p>
+        <small>Fight to protect</small>
+      </div>
+      <a href="#featured" class="scroll-cue" aria-label="Scroll to featured characters">↓</a>
+    </section>
+
+    <section class="section featured" id="featured">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Featured warriors</p><h2>Legends of the Corps</h2></div>
+        <p>Meet the heroes whose courage and skill shaped the battle against demons.</p>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="section characters-section" id="characters">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">The full roster</p><h2>Character Encyclopedia</h2></div>
+        <p>Search, filter and uncover the stories, powers and personalities behind every fighter.</p>
+      </div>
+
+      <div class="filter-panel reveal">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search characters..." aria-label="Search characters">
+        </label>
+        <div class="category-filters" id="categoryFilters" aria-label="Filter by category">
+          <button class="filter-button active" data-category="all">All</button>
+          <button class="filter-button" data-category="Hashira">Hashira</button>
+          <button class="filter-button" data-category="Demon Slayer">Demon Slayers</button>
+          <button class="filter-button" data-category="Demon">Demons</button>
+        </div>
+        <label class="select-wrap">
+          <span>Style</span>
+          <select id="styleFilter" aria-label="Filter by breathing style">
+            <option value="all">All Styles</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="results-row">
+        <p id="resultsText">Showing all characters</p>
+        <button class="favorites-filter" id="favoritesFilter" aria-pressed="false">♡ Favorites only</button>
+      </div>
+      <div class="character-grid" id="characterGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>無</span><h3>No characters found</h3><p>Try another name or adjust your filters.</p>
+      </div>
+    </section>
+
+    <section class="section styles-section" id="styles">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Forms of the blade</p><h2>Breathing Styles</h2></div>
+        <p>Every style shapes breath into a different form of combat, from flowing water to blazing flames.</p>
+      </div>
+      <div class="style-grid" id="styleGrid"></div>
+    </section>
+
+    <section class="hashira-banner" id="hashira">
+      <div class="banner-pattern"></div>
+      <div class="reveal">
+        <p class="eyebrow">The strongest swordsmen</p>
+        <h2>The Nine Hashira</h2>
+        <p>The Demon Slayer Corps' highest-ranking warriors stand at the front line, each mastering a unique breathing style.</p>
+        <button class="button button-primary" id="showHashira">Explore the Hashira</button>
+      </div>
+    </section>
+
+    <section class="section demons-section" id="demons">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Enemies of humanity</p><h2>Powerful Demons</h2></div>
+        <p>Ancient beings wielding Blood Demon Arts, terrifying strength and strange abilities.</p>
+      </div>
+      <div class="demon-grid" id="demonGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-card reveal">
+        <span class="about-kanji">鬼滅</span>
+        <div>
+          <p class="eyebrow">About this encyclopedia</p>
+          <h2>A fan-made guide to a remarkable world</h2>
+          <p>This simple encyclopedia celebrates the characters, techniques and stories of Demon Slayer. Character portraits are stored locally in the assets folder for faster, consistent browsing. Information is summarized for quick exploration.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home"><span class="logo-mark">鬼</span><span><strong>DEMON SLAYER</strong><small>CHARACTER ENCYCLOPEDIA</small></span></a>
+    <p>Made with respect for the Demon Slayer universe.</p>
+    <p>Fan-made · Not affiliated with the original creators</p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <div class="modal" id="characterModal" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Close character details">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
